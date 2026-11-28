@@ -1,0 +1,28 @@
+# Example home. Copy to config/home.yaml and describe your own.
+
+# Where the robot charges.
+dock: dock
+
+# Each zone lists the zones you can reach from it. Connections work both ways,
+# so each one needs to be written only once.
+zones:
+  dock: [hallway]
+  hallway: [kitchen, living_room, bedroom]
+  kitchen: []
+  living_room: []
+  bedroom: [bathroom]
+  bathroom: []
+
+# Sensors publish on MQTT as home/sensors/<sensor id>.
+sensors:
+  door_front: {zone: hallway, kind: contact}
+  pir_kitchen: {zone: kitchen, kind: motion}
+  pir_living_room: {zone: living_room, kind: motion}
+  pir_bedroom: {zone: bedroom, kind: motion}
+  pir_bathroom: {zone: bathroom, kind: motion}
+
+# Care mode: who lives here and how long a silence is too long.
+care:
+  person_name: Maria
+  inactivity_minutes: 90
+  checkin_timeout_s: 20
